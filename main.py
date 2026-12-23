@@ -1,22 +1,20 @@
-"""An elevator explains, in first person, why it stopped."""
+"""The elevator gives its excuse for stopping between floors."""
 
 import os
 
-LINE = (
-    "I stopped between floors because floor 3 keeps pressing me like "
-    "a snooze button, and even I need one minute where nobody expects "
-    "anything."
+EXCUSE = (
+    "I stopped between 4 and 5 because the man from 9 keeps holding "
+    "my doors for his dog, and today the dog waits like everyone else."
 )
 
 
 def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        os.makedirs(output_dir, exist_ok=True)
-        entry_path = os.path.join(output_dir, "entry.txt")
-        with open(entry_path, "w", encoding="utf-8") as handle:
-            handle.write(LINE + "\n")
-    print(LINE)  # doors remain closed out of principle
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
+            fh.write(EXCUSE + "\n")
+    print(EXCUSE)  # doors stay shut; the dog can wait
 
 
 if __name__ == "__main__":
